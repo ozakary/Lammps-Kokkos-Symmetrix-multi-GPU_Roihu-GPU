@@ -26,32 +26,17 @@ The approach uses [symmetrix](https://github.com/wcwitt/symmetrix), a pure C++/K
 
 ## Table of Contents
 
-1. [Hardware and Partitions](#hardware-and-partitions)
-2. [Module Environment](#module-environment)
-3. [Step 1 Clone LAMMPS and symmetrix](#step-1-clone-lammps-and-symmetrix)
-4. [Step 2 Patch LAMMPS with pair_symmetrix](#step-2-patch-lammps-with-pair_symmetrix)
-5. [Step 3 Build LAMMPS](#step-3-build-lammps)
-6. [Step 4 Extract Model Weights to JSON](#step-4-extract-model-weights-to-json)
-7. [Step 5 LAMMPS Input File](#step-5-lammps-input-file)
-8. [Step 6 Validate the Build](#step-6-validate-the-build)
-9. [Step 7 Production Job Scripts](#step-7-production-job-scripts)
-10. [Differences from LUMI](#differences-from-lumi)
-11. [Troubleshooting](#troubleshooting)
-12. [Citation](#citation)
-
----
-
-## Hardware and Partitions
-
-Each Roihu-GPU node has 4 GH200 superchips. Each reserved GPU grants 72 Grace cores and 212 GiB of memory (95 GiB HBM3 + 117 GiB LPDDR5X). CPU and memory are allocated automatically from the number of GPUs requested.
-
-| Partition   | Time limit | Nodes  | GPUs            | Use                                            |
-|-------------|------------|--------|-----------------|------------------------------------------------|
-| `gputest`   | 15 min     | 1 - 2  | 1 - 4 per node  | Build validation and short tests               |
-| `gpumedium` | 36 h       | 1      | 1 - 4 per job   | Production up to one full node                 |
-| `gpularge`  | 36 h       | 1 - 10 | 4 per node      | Multi-node production (requires a scalability test approved by CSC) |
-
-GPUs are requested with `--gres=gpu:gh200:N` (N = 1 to 4 per node).
+1. [Module Environment](#module-environment)
+2. [Step 1 Clone LAMMPS and symmetrix](#step-1-clone-lammps-and-symmetrix)
+3. [Step 2 Patch LAMMPS with pair_symmetrix](#step-2-patch-lammps-with-pair_symmetrix)
+4. [Step 3 Build LAMMPS](#step-3-build-lammps)
+5. [Step 4 Extract Model Weights to JSON](#step-4-extract-model-weights-to-json)
+6. [Step 5 LAMMPS Input File](#step-5-lammps-input-file)
+7. [Step 6 Validate the Build](#step-6-validate-the-build)
+8. [Step 7 Production Job Scripts](#step-7-production-job-scripts)
+9. [Differences from LUMI](#differences-from-lumi)
+10. [Troubleshooting](#troubleshooting)
+11. [Citation](#citation)
 
 ---
 
